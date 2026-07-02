@@ -1,0 +1,38 @@
+# A full pipeline run, described declaratively.
+# Run it offline first:  dataformater run -c config/example.yaml --dry-run
+
+task: instruction
+
+source:
+  type: csv
+  params:
+    path: data/sample.csv
+    text_columns: [text]
+    id_column: id
+
+chunk:
+  max_chars: 2000
+  overlap: 200
+
+generation:
+  model: anthropic/claude-opus-4-8   # strong model for the actual pairs
+  styles: [qa, summarization]
+  pairs_per_chunk: 3
+
+judge:
+  enabled: true
+  model: anthropic/claude-haiku-4-5-20251001   # cheap model just to score
+  min_score: 0.6
+
+dedup:
+  enabled: true
+
+sink:
+  type: jsonl
+  params:
+    path: out/dataset.jsonl
+  # To publish to the Hub instead, swap for:
+  # type: huggingface
+  # params:
+  #   repo_id: your-username/your-dataset
+  #   private: true

@@ -1,0 +1,23 @@
+# Classifier task: labeled CSV in, {text, label} rows out. No LLM involved.
+# Run: dataformater run -c config/classifier.yaml
+
+task: classifier
+
+source:
+  type: csv
+  params:
+    path: data/reviews.csv
+    text_columns: [text]
+    label_column: label
+
+balance:
+  enabled: true
+
+split:
+  test_size: 0.25
+  seed: 42
+
+sink:
+  type: jsonl
+  params:
+    path: out/classifier.jsonl   # splits land at classifier.train.jsonl / classifier.test.jsonl

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataformater"
+version = "0.3.0"
+license = {file = "LICENSE"}
+description = "Turn any source (CSV, PDF, ...) into training-ready instruction data, then push to the Hugging Face Hub."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+llm = ["litellm>=1.0"]
+pdf = ["pymupdf>=1.24"]
+hf = ["datasets>=2.0", "huggingface_hub>=0.20"]
+kaggle = ["kaggle>=1.6"]
+ui = ["gradio>=4.0", "matplotlib>=3.8"]
+dev = ["pytest>=8.0"]
+all = [
+    "litellm>=1.0",
+    "pymupdf>=1.24",
+    "datasets>=2.0",
+    "huggingface_hub>=0.20",
+    "kaggle>=1.6",
+    "gradio>=4.0",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+dataformater = "dataformater.interface.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataformater"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["src"]
+# The reportUnknown* rules below fire only because some third-party libraries
+# (litellm, datasets, PyMuPDF) ship no type stubs; that "unknown" type then
+# spreads into our own variables. It is not fixable from our side, so we mute
+# the noise while keeping the rest of strict mode (real type errors, missing
+# annotations, missing type arguments) fully enforced on our code.
+reportUnknownMemberType = false
+reportUnknownArgumentType = false
+reportUnknownVariableType = false

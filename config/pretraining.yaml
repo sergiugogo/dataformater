@@ -1,0 +1,23 @@
+# Pretraining task: raw text corpus in, clean deduplicated {text} rows out.
+# No LLM involved. Run: dataformater run -c config/pretraining.yaml
+
+task: pretraining
+
+source:
+  type: text
+  params:
+    path: data/corpus
+
+chunk:
+  max_chars: 1200
+  overlap: 100
+
+dedup:
+  enabled: true
+  near: true
+  near_threshold: 0.9
+
+sink:
+  type: jsonl
+  params:
+    path: out/pretraining.jsonl

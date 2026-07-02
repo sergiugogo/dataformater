@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+out/
+.kaggle_cache/
+.env
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+CLAUDE.md
